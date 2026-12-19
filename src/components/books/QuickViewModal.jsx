@@ -9,6 +9,7 @@ import WishlistButton from './WishlistButton'
 import { useUIStore } from '@/store/uiStore'
 import { useCartStore } from '@/store/cartStore'
 import { getBookById } from '@/services/catalogService'
+import { getFormatPrice } from '@/utils/pricing'
 
 export default function QuickViewModal() {
   const quickViewId = useUIStore((state) => state.quickViewId)
@@ -50,7 +51,7 @@ export default function QuickViewModal() {
               {book.author?.name}
             </Link>
             <RatingStars rating={book.rating} count={book.reviewCount} size="sm" className="mt-4" showValue />
-            <Price price={book.price} originalPrice={book.originalPrice} size="lg" className="mt-4" />
+            <Price price={getFormatPrice(book, book.formats?.[0])} originalPrice={book.originalPrice} size="lg" className="mt-4" />
             <p className="mt-5 line-clamp-4 text-sm leading-relaxed text-muted">{book.description}</p>
             <div className="mt-5 grid grid-cols-2 gap-3 border-y border-line py-4 text-xs">
               <div>

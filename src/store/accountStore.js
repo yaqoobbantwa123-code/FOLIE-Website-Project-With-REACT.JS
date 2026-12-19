@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { demoAddresses, demoOrders, demoReviews } from '@/data/account'
 import { generateOrderId } from '@/utils/helpers'
+import { getCartLineUnitPrice } from '@/utils/pricing'
 
 const demoUser = {
   id: 'demo-user',
@@ -106,7 +107,7 @@ export const useAccountStore = create(
           items: items.map((item) => ({
             bookId: item.bookId,
             qty: item.qty,
-            price: item.book.price,
+            price: getCartLineUnitPrice(item, item.book),
             format: item.format,
           })),
           address,

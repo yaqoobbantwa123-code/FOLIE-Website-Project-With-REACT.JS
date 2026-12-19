@@ -24,6 +24,7 @@ import { useUIStore } from '@/store/uiStore'
 import { useRecentlyViewedStore } from '@/store/recentlyViewedStore'
 import { useAccountStore } from '@/store/accountStore'
 import { cn, formatDate, formatNumber } from '@/utils/helpers'
+import { getFormatPrice } from '@/utils/pricing'
 
 const deliveryNotes = [
   { icon: Truck, title: 'Free standard delivery', copy: 'On orders over €60 — tracked and packed plastic-free.' },
@@ -205,7 +206,7 @@ export default function BookDetails() {
                 <div className="mx-auto mt-8 max-w-sm border-t border-line pt-5 text-center">
                   <Star className="mx-auto h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
                   <p className="mt-2 font-serif text-sm italic leading-relaxed text-muted">
-                    “Every FOLIA% edition is chosen in the hand as well as on the page — the paper, the binding, the way it opens.”
+                    “Every FOLIÉ edition is chosen in the hand as well as on the page — the paper, the binding, the way it opens.”
                   </p>
                   <p className="mt-2 text-[0.52rem] font-semibold uppercase tracking-[0.18em] text-faint">
                     Margot Bell, Editorial Director
@@ -261,7 +262,7 @@ export default function BookDetails() {
               </div>
 
               <div className="mt-6 flex items-end justify-between gap-6">
-                <Price price={book.price} originalPrice={book.originalPrice} size="xl" />
+                <Price price={getFormatPrice(book, format)} originalPrice={book.originalPrice} size="xl" />
                 <p
                   className={cn(
                     'text-[0.64rem] font-semibold uppercase tracking-[0.14em]',
@@ -350,10 +351,10 @@ export default function BookDetails() {
                     },
                     {
                       q: 'About this edition',
-                      a: `Published by ${book.publisher} on ${formatDate(book.publishedDate)}. ${book.pages} pages, ${book.language}. ISBN ${book.isbn}. ${book.awards?.length ? book.awards.join(' • ') : 'A FOLIA% selected edition.'}`,
+                      a: `Published by ${book.publisher} on ${formatDate(book.publishedDate)}. ${book.pages} pages, ${book.language}. ISBN ${book.isbn}. ${book.awards?.length ? book.awards.join(' • ') : 'A FOLIÉ selected edition.'}`,
                     },
                     {
-                      q: 'The FOLIA% promise',
+                      q: 'The FOLIÉ promise',
                       a: 'Every title is read by our team before it reaches the shelf. Parcels are packed plastic-free in Dublin, with a bookmark and a note from the bookseller who prepared it.',
                     },
                   ]}

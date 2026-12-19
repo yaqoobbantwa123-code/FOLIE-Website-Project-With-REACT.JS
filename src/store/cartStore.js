@@ -3,6 +3,7 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 import { coupons } from '@/data/offers'
 import { booksById } from '@/data/books'
 import { APP } from '@/config/api'
+import { getCartLineUnitPrice, getFormatPrice, resolveBookFormat } from '@/utils/pricing'
 
 /**
  * Cart store — the single source of truth for basket state. Persisted to
@@ -20,21 +21,23 @@ export const useCartStore = create(
         const book = booksById[bookId]
         if (!book) return { success: false, message: 'This title is unavailable.' }
         if ((book.stock ?? 0) <= 0) return { success: false, message: 'This title is currently out of stock.' }
+        const safeFormat = resolveBookFormat(book, format)
+        const unitPrice = getFormatPrice(book, safeFormat)
         const safeQty = Math.max(1, Math.min(Number(qty) || 1, 10, book.stock ?? 10))
         const { items } = get()
-        const existing = items.find((item) => item.bookId === bookId && item.format === format)
+        const existing = items.find((item) => item.bookId === bookId && item.format === safeFormat)
         if (existing) {
           const nextQty = Math.min(existing.qty + safeQty, 10, book.stock ?? 10)
           set({
             items: items.map((item) =>
-              item.id === existing.id ? { ...item, qty: nextQty } : item,
+              item.id === existing.id ? { ...item, qty: nextQty, price: unitPrice } : item,
             ),
           })
         } else {
           set({
             items: [
               ...items,
-              { id: `${bookId}-${format}`, bookId, qty: safeQty, format },
+              { id: `${bookId}-${safeFormat}`, bookId, qty: safeQty, format: safeFormat, price: unitPrice },
             ],
           })
         }
@@ -61,7 +64,7 @@ export const useCartStore = create(
         if (!coupon) return { success: false, message: 'That code is not recognised.' }
         const subtotal = get().items.reduce((sum, item) => {
           const book = booksById[item.bookId]
-          return sum + (book ? book.price * item.qty : 0)
+          return sum + (book ? getCartLineUnitPrice(item, book) * item.qty : 0)
         }, 0)
         if (subtotal < coupon.minimumSpend) {
           return {
@@ -95,7 +98,7 @@ export const cartCount = (state) => state.items.reduce((sum, item) => sum + item
 export const getCartTotals = ({ items, couponCode, deliveryMethod }) => {
   const subtotal = items.reduce((sum, item) => {
     const book = booksById[item.bookId]
-    return sum + (book ? book.price * item.qty : 0)
+    return sum + (book ? getCartLineUnitPrice(item, book) * item.qty : 0)
   }, 0)
   const count = items.reduce((sum, item) => sum + item.qty, 0)
   const coupon = couponCode ? coupons[couponCode] : null

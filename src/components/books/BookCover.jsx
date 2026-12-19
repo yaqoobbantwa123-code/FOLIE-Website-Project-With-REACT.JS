@@ -129,7 +129,7 @@ function CoverMotif({ motif = 'rules', accent, fg }) {
 }
 
 /**
- * FOLIA% book cover system. The house editions are rendered typographically:
+ * FOLIÃ‰ book cover system. The house editions are rendered typographically:
  * cloth-bound colour fields, a single-line motif and a strict typographic grid.
  * Rendering covers locally keeps loading instant and the shelf visually coherent.
  */
@@ -162,7 +162,7 @@ export default function BookCover({
       <div className="relative flex h-full flex-col p-[8%]">
         <div className="flex items-center justify-between">
           <span className="font-sans text-[2.3cqw] font-semibold uppercase tracking-[0.3em]" style={{ color: '#76543C' }}>
-            FOLIA%
+            FOLIÃ‰
           </span>
           <span className="font-sans text-[2.2cqw] uppercase tracking-[0.22em] opacity-50">
             {category?.name}
@@ -173,7 +173,7 @@ export default function BookCover({
           className="font-serif italic leading-[1.45] opacity-80"
           style={{ fontSize: titleLength > 42 ? '3.2cqw' : '3.6cqw' }}
         >
-          {excerpt ? `“${excerpt.replace(/^“|”$/g, '').slice(0, 170)}…”` : 'A FOLIA% edition, made to be read slowly and kept.'}
+          {excerpt ? `“${excerpt.replace(/^“|”$/g, '').slice(0, 170)}…”` : 'A FOLIÃ‰ edition, made to be read slowly and kept.'}
         </p>
         <div className="mt-auto space-y-[3%]">
           <div className="h-px w-1/3 bg-[#76543C]/40" />
@@ -229,7 +229,7 @@ export default function BookCover({
       <div className="relative z-10 flex h-full flex-col p-[7%]">
         <div className="flex items-start justify-between gap-2">
           <span className="font-sans font-semibold uppercase" style={{ fontSize: '2.5cqw', letterSpacing: '0.24em', color: fg }}>
-            FOLIA%
+            FOLIÃ‰
           </span>
           <span className="font-sans uppercase opacity-55" style={{ fontSize: '2.1cqw', letterSpacing: '0.18em' }}>
             {book.formats?.[0] === 'Hardcover' ? 'Clothbound' : 'Edition'}
@@ -254,7 +254,7 @@ export default function BookCover({
           </h3>
           <div className="my-[4%] h-px w-1/4" style={{ backgroundColor: `${accent}AA` }} aria-hidden="true" />
           <p className="font-sans uppercase opacity-85" style={{ fontSize: authorSize, letterSpacing: '0.13em' }}>
-            {author?.name || 'FOLIA%'}
+            {author?.name || 'FOLIÃ‰'}
           </p>
         </div>
       </div>

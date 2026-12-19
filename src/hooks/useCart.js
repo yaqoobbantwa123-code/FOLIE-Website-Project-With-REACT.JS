@@ -1,5 +1,6 @@
 import { useCartStore, getCartTotals } from '@/store/cartStore'
 import { getBookById } from '@/services/catalogService'
+import { getCartLineUnitPrice } from '@/utils/pricing'
 
 /**
  * Expanded cart view: joins cart line items to catalog data and computes totals
@@ -11,8 +12,12 @@ export const useCart = () => {
   const deliveryMethod = useCartStore((state) => state.deliveryMethod)
 
   const detailedItems = items
-    .map((item) => ({ ...item, book: getBookById(item.bookId) }))
-    .filter((item) => item.book)
+    .map((item) => {
+      const book = getBookById(item.bookId)
+      if (!book) return null
+      return { ...item, book, unitPrice: getCartLineUnitPrice(item, book) }
+    })
+    .filter(Boolean)
 
   const totals = getCartTotals({ items, couponCode, deliveryMethod })
 

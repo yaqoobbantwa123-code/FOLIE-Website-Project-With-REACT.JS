@@ -26,12 +26,30 @@ export const SORT_OPTIONS = [
  * URL-driven filtering and pagination for every catalog surface. Keeping state
  * in the query string makes filtered shelves linkable, shareable and restorable.
  */
+// Internal filter state stays plural; the URL uses one canonical singular
+// param for each list. Legacy plural params are read but never written.
+const STATE_TO_PARAM = {
+  categories: 'category',
+  authors: 'author',
+  formats: 'format',
+}
+
+const PARAM_ALIASES = {
+  category: ['categories'],
+  author: ['authors'],
+  format: ['formats'],
+}
+
 export function useCatalogFilters(sourceBooks = [], { skipQuery = false, perPage = 12, baseFilters = {} } = {}) {
   const [params, setParams] = useSearchParams()
 
   const readList = (key) => {
-    const value = params.get(key)
-    return value ? value.split(',').filter(Boolean) : []
+    const candidates = [key, ...(PARAM_ALIASES[key] || [])]
+    for (const candidate of candidates) {
+      const value = params.get(candidate)
+      if (value) return value.split(',').map((entry) => entry.trim()).filter(Boolean)
+    }
+    return []
   }
 
   const filters = {
@@ -49,11 +67,13 @@ export function useCatalogFilters(sourceBooks = [], { skipQuery = false, perPage
   const update = (patch) => {
     const next = new URLSearchParams(params)
     Object.entries(patch).forEach(([key, value]) => {
+      const paramKey = STATE_TO_PARAM[key] || key
+      ;(PARAM_ALIASES[paramKey] || []).forEach((alias) => next.delete(alias))
       const isEmpty =
         value === null || value === undefined || value === '' || value === false ||
         (Array.isArray(value) && value.length === 0)
-      if (isEmpty) next.delete(key)
-      else next.set(key, Array.isArray(value) ? value.join(',') : String(value))
+      if (isEmpty) next.delete(paramKey)
+      else next.set(paramKey, Array.isArray(value) ? value.join(',') : String(value))
     })
     if (!('page' in patch)) next.delete('page')
     setParams(next, { replace: true })

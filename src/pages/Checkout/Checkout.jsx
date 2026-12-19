@@ -484,7 +484,7 @@ export default function Checkout() {
                                 <p className="truncate font-serif text-sm">{item.book.title}</p>
                                 <p className="text-[0.58rem] uppercase tracking-[0.1em] text-faint">{item.qty} × {item.format}</p>
                               </div>
-                              <span className="text-sm tabular-nums">{formatPrice(item.book.price * item.qty)}</span>
+                              <span className="text-sm tabular-nums">{formatPrice(item.unitPrice * item.qty)}</span>
                             </li>
                           ))}
                         </StaggerGroup>
@@ -545,7 +545,7 @@ export default function Checkout() {
                           <p className="truncate font-serif text-sm">{item.book.title}</p>
                           <p className="text-[0.56rem] uppercase tracking-[0.1em] text-faint">{item.qty} × {item.format}</p>
                         </div>
-                        <span className="shrink-0 text-[0.72rem] tabular-nums">{formatPrice(item.book.price * item.qty)}</span>
+                        <span className="shrink-0 text-[0.72rem] tabular-nums">{formatPrice(item.unitPrice * item.qty)}</span>
                       </li>
                     ))}
                   </StaggerGroup>

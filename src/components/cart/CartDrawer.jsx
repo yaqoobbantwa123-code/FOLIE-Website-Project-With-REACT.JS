@@ -133,7 +133,7 @@ export default function CartDrawer() {
                       size="sm"
                       label={`Quantity for ${item.book.title}`}
                     />
-                    <Price price={item.book.price * item.qty} size="sm" showDiscount={false} />
+                    <Price price={item.unitPrice * item.qty} size="sm" showDiscount={false} />
                   </div>
                 </div>
               </li>

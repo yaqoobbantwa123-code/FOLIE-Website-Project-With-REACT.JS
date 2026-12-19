@@ -129,7 +129,7 @@ export default function Cart() {
                               {item.format} · {item.book.category?.name}
                             </p>
                           </div>
-                          <Price price={item.book.price * item.qty} size="md" showDiscount={false} className="shrink-0" />
+                          <Price price={item.unitPrice * item.qty} size="md" showDiscount={false} className="shrink-0" />
                         </div>
 
                         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-4">
